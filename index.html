@@ -1,0 +1,4056 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+>
+<title>𝑺𝑬𝑰𝑭 — Smart Gym System</title>
+<style>
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family:
+            Arial,
+            Tahoma,
+            sans-serif;
+    }
+    body {
+        min-height: 100vh;
+        color: #f5f5f5;
+        background:
+            radial-gradient(
+                circle at top right,
+                rgba(124,58,237,.20),
+                transparent 35%
+            ),
+            radial-gradient(
+                circle at bottom left,
+                rgba(219,39,119,.13),
+                transparent 35%
+            ),
+            #08090d;
+    }
+    .app {
+        width: min(
+            1100px,
+            94%
+        );
+        margin: auto;
+        padding: 25px 0 60px;
+    }
+    .brand {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    .brand h1 {
+        font-size: clamp(
+            38px,
+            8vw,
+            76px
+        );
+        letter-spacing: 7px;
+        font-weight: 900;
+        background:
+            linear-gradient(
+                120deg,
+                #ffffff,
+                #a78bfa,
+                #f472b6
+            );
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+    .brand p {
+        color: #9ca3af;
+        margin-top: 8px;
+        font-size: 13px;
+    }
+    .card {
+        padding: 24px;
+        margin-bottom: 22px;
+        border-radius: 26px;
+        background:
+            linear-gradient(
+                145deg,
+                rgba(25,27,38,.96),
+                rgba(12,14,20,.96)
+            );
+        border: 1px solid
+            rgba(255,255,255,.08);
+        box-shadow:
+            0 20px 60px
+            rgba(0,0,0,.25);
+    }
+    .card-title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 22px;
+        font-size: 22px;
+        font-weight: 900;
+    }
+    .card-icon {
+        width: 45px;
+        height: 45px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 14px;
+        background:
+            linear-gradient(
+                135deg,
+                #7c3aed,
+                #db2777
+            );
+        font-size: 23px;
+    }
+    .form-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(2, 1fr);
+        gap: 17px;
+    }
+    .input-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .input-group label {
+        color: #d1d5db;
+        font-size: 13px;
+        font-weight: bold;
+    }
+    .input-group input,
+    .input-group select {
+        width: 100%;
+        padding: 15px;
+        color: white;
+        outline: none;
+        border-radius: 13px;
+        border: 1px solid
+            rgba(255,255,255,.09);
+        background: #101219;
+        font-size: 14px;
+    }
+    .input-group input:focus,
+    .input-group select:focus {
+        border-color: #8b5cf6;
+        box-shadow:
+            0 0 0 3px
+            rgba(139,92,246,.12);
+    }
+    .input-group select option {
+        background: #101219;
+        color: white;
+    }
+    .goal-title {
+        margin-top: 24px;
+        margin-bottom: 13px;
+        color: #e5e7eb;
+        font-weight: bold;
+    }
+    .goal-grid {
+        display: grid;
+        grid-template-columns:
+            repeat(3, 1fr);
+        gap: 12px;
+    }
+    .goal-option {
+        cursor: pointer;
+    }
+    .goal-option input {
+        display: none;
+    }
+    .goal-box {
+        padding: 20px 10px;
+        text-align: center;
+        border-radius: 18px;
+        border: 1px solid
+            rgba(255,255,255,.08);
+        background: #101219;
+        transition: .25s;
+    }
+    .goal-box .emoji {
+        display: block;
+        font-size: 30px;
+        margin-bottom: 8px;
+    }
+    .goal-box strong {
+        display: block;
+        font-size: 15px;
+    }
+    .goal-box small {
+        display: block;
+        color: #9ca3af;
+        margin-top: 6px;
+        font-size: 10px;
+    }
+    .goal-option input:checked
+    + .goal-box {
+        border-color: #8b5cf6;
+        background:
+            linear-gradient(
+                135deg,
+                rgba(124,58,237,.25),
+                rgba(219,39,119,.12)
+            );
+        transform:
+            translateY(-3px);
+    }
+    .main-button {
+        width: 100%;
+        margin-top: 23px;
+        padding: 17px;
+        border: none;
+        border-radius: 15px;
+        cursor: pointer;
+        color: white;
+        font-size: 16px;
+        font-weight: 900;
+        background:
+            linear-gradient(
+                135deg,
+                #7c3aed,
+                #db2777
+            );
+        transition: .25s;
+    }
+    .main-button:hover {
+        transform:
+            translateY(-2px);
+        box-shadow:
+            0 12px 30px
+            rgba(124,58,237,.25);
+    }
+    .saved-message {
+        display: none;
+        margin-top: 15px;
+        padding: 13px;
+        text-align: center;
+        border-radius: 13px;
+        color: #86efac;
+        background:
+            rgba(34,197,94,.10);
+        font-size: 13px;
+    }
+    .profile-preview {
+        display: none;
+        margin-top: 20px;
+        padding: 18px;
+        border-radius: 17px;
+        background: #101219;
+        color: #c4b5fd;
+        line-height: 2;
+        font-size: 13px;
+    }
+    @media(max-width:700px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        .goal-grid {
+            grid-template-columns: 1fr;
+        }
+        .card {
+            padding: 18px;
+        }
+    }
+</style>
+</head>
+<body>
+<main class="app">
+    <header class="brand">
+        <h1>𝑺𝑬𝑰𝑭</h1>
+        <p>
+            SMART PERSONAL GYM SYSTEM
+        </p>
+    </header>
+    <section class="card">
+        <div class="card-title">
+            <div class="card-icon">
+                👤
+            </div>
+            بياناتك الشخصية
+        </div>
+        <div class="form-grid">
+            <div class="input-group">
+                <label>
+                    اسمك
+                </label>
+                <input
+                    id="seifName"
+                    type="text"
+                    placeholder="اكتب اسمك"
+                >
+            </div>
+            <div class="input-group">
+                <label>
+                    السن
+                </label>
+                <input
+                    id="seifAge"
+                    type="number"
+                    min="10"
+                    max="100"
+                    placeholder="مثال: 14"
+                >
+            </div>
+            <div class="input-group">
+                <label>
+                    الوزن بالكيلو
+                </label>
+                <input
+                    id="seifWeight"
+                    type="number"
+                    min="20"
+                    max="300"
+                    placeholder="مثال: 60"
+                >
+            </div>
+            <div class="input-group">
+                <label>
+                    الطول بالسنتيمتر
+                </label>
+                <input
+                    id="seifHeight"
+                    type="number"
+                    min="100"
+                    max="230"
+                    placeholder="مثال: 170"
+                >
+            </div>
+            <div class="input-group">
+                <label>
+                    مستوى خبرتك في الجيم
+                </label>
+                <select id="seifExperience">
+                    <option value="beginner">
+                        مبتدئ
+                    </option>
+                    <option value="intermediate">
+                        متوسط
+                    </option>
+                    <option value="advanced">
+                        متقدم
+                    </option>
+                </select>
+            </div>
+            <div class="input-group">
+                <label>
+                    عدد أيام التمرين
+                </label>
+                <input
+                    type="text"
+                    value="5 أيام تمرين + يومين راحة"
+                    disabled
+                >
+            </div>
+        </div>
+        <div class="goal-title">
+            🎯 اختار هدفك الأساسي
+        </div>
+        <div class="goal-grid">
+            <label class="goal-option">
+                <input
+                    type="radio"
+                    name="seifGoal"
+                    value="bulk"
+                    checked
+                >
+                <div class="goal-box">
+                    <span class="emoji">
+                        💪
+                    </span>
+                    <strong>
+                        تضخيم
+                    </strong>
+                    <small>
+                        بناء عضلات وزيادة القوة
+                    </small>
+                </div>
+            </label>
+            <label class="goal-option">
+                <input
+                    type="radio"
+                    name="seifGoal"
+                    value="cut"
+                >
+                <div class="goal-box">
+                    <span class="emoji">
+                        🔥
+                    </span>
+                    <strong>
+                        تنشيف
+                    </strong>
+                    <small>
+                        تقليل الدهون مع الحفاظ على القوة
+                    </small>
+                </div>
+            </label>
+            <label class="goal-option">
+                <input
+                    type="radio"
+                    name="seifGoal"
+                    value="maintain"
+                >
+                <div class="goal-box">
+                    <span class="emoji">
+                        ⚖️
+                    </span>
+                    <strong>
+                        تثبيت
+                    </strong>
+                    <small>
+                        الحفاظ على الوزن واللياقة
+                    </small>
+                </div>
+            </label>
+        </div>
+        <button
+            class="main-button"
+            onclick="saveSeifProfile()"
+        >
+            🚀 حفظ بياناتي والانتقال للنظام
+        </button>
+        <div
+            class="saved-message"
+            id="profileSavedMessage"
+        >
+            تم حفظ بياناتك بنجاح 🔥
+        </div>
+        <div
+            class="profile-preview"
+            id="profilePreview"
+        >
+        </div>
+    </section>
+</main>
+<script>
+    function saveSeifProfile() {
+        const name =
+            document.getElementById(
+                "seifName"
+            ).value.trim();
+        const age =
+            Number(
+                document.getElementById(
+                    "seifAge"
+                ).value
+            );
+        const weight =
+            Number(
+                document.getElementById(
+                    "seifWeight"
+                ).value
+            );
+        const height =
+            Number(
+                document.getElementById(
+                    "seifHeight"
+                ).value
+            );
+        const experience =
+            document.getElementById(
+                "seifExperience"
+            ).value;
+        const goalElement =
+            document.querySelector(
+                'input[name="seifGoal"]:checked'
+            );
+        if (
+            !name ||
+            !age ||
+            !weight ||
+            !height ||
+            !goalElement
+        ) {
+            alert(
+                "اكتب كل بياناتك الأول يا بطل 💪"
+            );
+            return;
+        }
+        const profile = {
+            name,
+            age,
+            weight,
+            height,
+            experience,
+            goal:
+                goalElement.value
+        };
+        localStorage.setItem(
+            "seifFitProfile",
+            JSON.stringify(
+                profile
+            )
+        );
+        const message =
+            document.getElementById(
+                "profileSavedMessage"
+            );
+        const preview =
+            document.getElementById(
+                "profilePreview"
+            );
+        message.style.display =
+            "block";
+        preview.style.display =
+            "block";
+        preview.innerHTML = `
+            👋 أهلاً يا
+            <strong>
+                ${name}
+            </strong>
+            <br>
+            🎯 هدفك:
+            ${
+                goalElement.value === "bulk"
+                ? "تضخيم 💪"
+                : goalElement.value === "cut"
+                ? "تنشيف 🔥"
+                : "تثبيت ⚖️"
+            }
+            <br>
+            📅 في الجزء القادم هتختار يومين الراحة فقط،
+            والبرنامج هيعمل لك باقي جدول التمرين تلقائيًا.
+        `;
+        window.dispatchEvent(
+            new CustomEvent(
+                "seifProfileSaved",
+                {
+                    detail: profile
+                }
+            )
+        );
+    }
+    window.addEventListener(
+        "DOMContentLoaded",
+        () => {
+            const saved =
+                JSON.parse(
+                    localStorage.getItem(
+                        "seifFitProfile"
+                    )
+                );
+            if (!saved) {
+                return;
+            }
+            document.getElementById(
+                "seifName"
+            ).value =
+                saved.name || "";
+            document.getElementById(
+                "seifAge"
+            ).value =
+                saved.age || "";
+            document.getElementById(
+                "seifWeight"
+            ).value =
+                saved.weight || "";
+            document.getElementById(
+                "seifHeight"
+            ).value =
+                saved.height || "";
+            document.getElementById(
+                "seifExperience"
+            ).value =
+                saved.experience ||
+                "beginner";
+            const goal =
+                document.querySelector(
+                    `input[name="seifGoal"][value="${saved.goal}"]`
+                );
+            if (goal) {
+                goal.checked =
+                    true;
+            }
+        }
+    );
+</script>
+</body>
+</html><!-- ==========================================
+     SEIF FIT
+     CODE 2 — REST DAYS SELECTOR
+========================================== -->
+<section class="card" id="restDaysSection">
+<div class="card-title">
+    <div class="card-icon">
+        📅
+    </div>
+    اختار يومين الراحة
+</div>
+<p class="section-note">
+    اختار يومين فقط للراحة.
+    البرنامج هيحدد الخمسة أيام الباقيين كأيام تمرين ويعمل لك نظام مختلف لكل يوم تلقائيًا.
+</p>
+<div class="rest-days-grid">
+    <label class="rest-day-option">
+        <input
+            type="checkbox"
+            class="rest-day-checkbox"
+            value="السبت"
+        >
+        <div class="rest-day-box">
+            <span class="day-emoji">
+                🛌
+            </span>
+            <strong>
+                السبت
+            </strong>
+            <small>
+                راحة
+            </small>
+        </div>
+    </label>
+    <label class="rest-day-option">
+        <input
+            type="checkbox"
+            class="rest-day-checkbox"
+            value="الأحد"
+        >
+        <div class="rest-day-box">
+            <span class="day-emoji">
+                🛌
+            </span>
+            <strong>
+                الأحد
+            </strong>
+            <small>
+                راحة
+            </small>
+        </div>
+    </label>
+    <label class="rest-day-option">
+        <input
+            type="checkbox"
+            class="rest-day-checkbox"
+            value="الاثنين"
+        >
+        <div class="rest-day-box">
+            <span class="day-emoji">
+                🛌
+            </span>
+            <strong>
+                الاثنين
+            </strong>
+            <small>
+                راحة
+            </small>
+        </div>
+    </label>
+    <label class="rest-day-option">
+        <input
+            type="checkbox"
+            class="rest-day-checkbox"
+            value="الثلاثاء"
+        >
+        <div class="rest-day-box">
+            <span class="day-emoji">
+                🛌
+            </span>
+            <strong>
+                الثلاثاء
+            </strong>
+            <small>
+                راحة
+            </small>
+        </div>
+    </label>
+    <label class="rest-day-option">
+        <input
+            type="checkbox"
+            class="rest-day-checkbox"
+            value="الأربعاء"
+        >
+        <div class="rest-day-box">
+            <span class="day-emoji">
+                🛌
+            </span>
+            <strong>
+                الأربعاء
+            </strong>
+            <small>
+                راحة
+            </small>
+        </div>
+    </label>
+    <label class="rest-day-option">
+        <input
+            type="checkbox"
+            class="rest-day-checkbox"
+            value="الخميس"
+        >
+        <div class="rest-day-box">
+            <span class="day-emoji">
+                🛌
+            </span>
+            <strong>
+                الخميس
+            </strong>
+            <small>
+                راحة
+            </small>
+        </div>
+    </label>
+    <label class="rest-day-option">
+        <input
+            type="checkbox"
+            class="rest-day-checkbox"
+            value="الجمعة"
+        >
+        <div class="rest-day-box">
+            <span class="day-emoji">
+                🛌
+            </span>
+            <strong>
+                الجمعة
+            </strong>
+            <small>
+                راحة
+            </small>
+        </div>
+    </label>
+</div>
+<div class="rest-counter">
+    اخترت:
+    <strong id="restDaysCount">
+        0
+    </strong>
+    من 2
+</div>
+<button
+    class="main-button"
+    onclick="saveSeifRestDays()"
+>
+    🔥 حفظ أيام الراحة وإنشاء جدول التمرين
+</button>
+<div
+    class="rest-success"
+    id="restSuccess"
+>
+    تم حفظ يومي الراحة بنجاح 🔥
+</div>
+</section>
+<style>
+.section-note {
+    color: #9ca3af;
+    line-height: 1.9;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+.rest-days-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(4, 1fr);
+    gap: 13px;
+}
+.rest-day-option {
+    cursor: pointer;
+}
+.rest-day-option input {
+    display: none;
+}
+.rest-day-box {
+    min-height: 125px;
+    padding: 18px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    text-align: center;
+    border-radius: 19px;
+    background: #101219;
+    border: 1px solid
+        rgba(255,255,255,.08);
+    transition: .25s;
+}
+.day-emoji {
+    font-size: 30px;
+}
+.rest-day-box strong {
+    font-size: 14px;
+}
+.rest-day-box small {
+    color: #9ca3af;
+    font-size: 10px;
+}
+.rest-day-option input:checked
++ .rest-day-box {
+    border-color: #db2777;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(219,39,119,.22),
+            rgba(124,58,237,.13)
+        );
+    transform:
+        translateY(-3px);
+    box-shadow:
+        0 10px 25px
+        rgba(219,39,119,.10);
+}
+.rest-counter {
+    margin-top: 18px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 14px;
+}
+.rest-counter strong {
+    color: #f9a8d4;
+    font-size: 22px;
+}
+.rest-success {
+    display: none;
+    margin-top: 15px;
+    padding: 13px;
+    text-align: center;
+    color: #86efac;
+    background:
+        rgba(34,197,94,.10);
+    border-radius: 13px;
+    font-size: 13px;
+}
+@media(max-width:700px) {
+    .rest-days-grid {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+}
+</style>
+<script>
+const seifRestCheckboxes =
+    document.querySelectorAll(
+        ".rest-day-checkbox"
+    );
+const seifRestCounter =
+    document.getElementById(
+        "restDaysCount"
+    );
+function updateSeifRestCounter() {
+    const selected =
+        document.querySelectorAll(
+            ".rest-day-checkbox:checked"
+        );
+    seifRestCounter.textContent =
+        selected.length;
+    seifRestCheckboxes.forEach(
+        checkbox => {
+            if (
+                selected.length >= 2 &&
+                !checkbox.checked
+            ) {
+                checkbox.disabled =
+                    true;
+            }
+            else {
+                checkbox.disabled =
+                    false;
+            }
+        }
+    );
+}
+seifRestCheckboxes.forEach(
+    checkbox => {
+        checkbox.addEventListener(
+            "change",
+            updateSeifRestCounter
+        );
+    }
+);
+function saveSeifRestDays() {
+    const selected =
+        Array.from(
+            document.querySelectorAll(
+                ".rest-day-checkbox:checked"
+            )
+        ).map(
+            checkbox =>
+                checkbox.value
+        );
+    if (
+        selected.length !== 2
+    ) {
+        alert(
+            "لازم تختار يومين راحة بالظبط يا بطل 💪"
+        );
+        return;
+    }
+    localStorage.setItem(
+        "seifFitRestDays",
+        JSON.stringify(
+            selected
+        )
+    );
+    const profile =
+        JSON.parse(
+            localStorage.getItem(
+                "seifFitProfile"
+            )
+        ) || {};
+    profile.restDays =
+        selected;
+    localStorage.setItem(
+        "seifFitProfile",
+        JSON.stringify(
+            profile
+        )
+    );
+    document.getElementById(
+        "restSuccess"
+    ).style.display =
+        "block";
+    window.dispatchEvent(
+        new CustomEvent(
+            "seifRestDaysSaved",
+            {
+                detail: selected
+            }
+        )
+    );
+}
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+        const saved =
+            JSON.parse(
+                localStorage.getItem(
+                    "seifFitRestDays"
+                )
+            ) || [];
+        saved.forEach(
+            day => {
+                const checkbox =
+                    document.querySelector(
+                        `.rest-day-checkbox[value="${day}"]`
+                    );
+                if (checkbox) {
+                    checkbox.checked =
+                        true;
+                }
+            }
+        );
+        updateSeifRestCounter();
+    }
+);
+</script><!-- ==========================================
+     SEIF FIT
+     CODE 3 — AUTO WORKOUT GENERATOR
+========================================== -->
+<section class="card" id="workoutSystem">
+<div class="card-title">
+    <div class="card-icon">
+        🏋️
+    </div>
+    جدول تمارينك التلقائي
+</div>
+<p class="section-note">
+    البرنامج بيحدد تمارين مختلفة لكل يوم تلقائيًا.
+    كل تمرين يحتوي على اسم الجهاز، المجموعات، العدات، ووقت الراحة.
+</p>
+<div
+    id="workoutDaysContainer"
+    class="workout-days-container"
+>
+    <div class="empty-workout">
+        اختار يومين الراحة واضغط حفظ
+        عشان البرنامج ينشئ جدولك 🔥
+    </div>
+</div>
+</section>
+<style>
+.workout-days-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.workout-day-card {
+    padding: 20px;
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            145deg,
+            #171923,
+            #0e1016
+        );
+    border: 1px solid
+        rgba(255,255,255,.08);
+}
+.workout-day-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid
+        rgba(255,255,255,.08);
+}
+.workout-day-title {
+    font-size: 21px;
+    font-weight: 900;
+}
+.workout-day-focus {
+    padding: 7px 11px;
+    border-radius: 10px;
+    color: #ddd6fe;
+    background:
+        rgba(124,58,237,.15);
+    font-size: 11px;
+}
+.exercise-list {
+    display: grid;
+    grid-template-columns:
+        repeat(2, 1fr);
+    gap: 13px;
+}
+.exercise-card {
+    position: relative;
+    overflow: hidden;
+    padding: 16px;
+    border-radius: 17px;
+    background: #11131b;
+    border: 1px solid
+        rgba(255,255,255,.07);
+}
+.exercise-number {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 25px;
+    height: 25px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    color: white;
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #db2777
+        );
+    font-size: 11px;
+    font-weight: bold;
+}
+.exercise-machine {
+    margin-top: 7px;
+    padding-left: 32px;
+    color: #f5f3ff;
+    font-size: 16px;
+    font-weight: 900;
+    line-height: 1.5;
+}
+.exercise-english {
+    margin-top: 5px;
+    color: #a78bfa;
+    font-size: 11px;
+    direction: ltr;
+    text-align: right;
+}
+.exercise-muscle {
+    margin-top: 12px;
+    color: #9ca3af;
+    font-size: 11px;
+}
+.exercise-details {
+    display: grid;
+    grid-template-columns:
+        repeat(3, 1fr);
+    gap: 7px;
+    margin-top: 14px;
+}
+.exercise-detail {
+    padding: 9px 4px;
+    text-align: center;
+    border-radius: 10px;
+    background: #191b25;
+}
+.exercise-detail strong {
+    display: block;
+    color: #e9d5ff;
+    font-size: 14px;
+}
+.exercise-detail span {
+    display: block;
+    margin-top: 4px;
+    color: #9ca3af;
+    font-size: 9px;
+}
+.exercise-tip {
+    margin-top: 13px;
+    padding: 10px;
+    border-radius: 10px;
+    color: #bfc3cc;
+    background:
+        rgba(255,255,255,.035);
+    font-size: 10px;
+    line-height: 1.7;
+}
+.rest-day-card {
+    padding: 22px;
+    text-align: center;
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(59,130,246,.10),
+            rgba(124,58,237,.10)
+        );
+    border: 1px solid
+        rgba(96,165,250,.15);
+}
+.rest-day-card .rest-icon {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 35px;
+}
+.rest-day-card strong {
+    font-size: 19px;
+}
+.rest-day-card p {
+    margin-top: 8px;
+    color: #9ca3af;
+    font-size: 12px;
+}
+.empty-workout {
+    padding: 35px 20px;
+    text-align: center;
+    color: #9ca3af;
+    border-radius: 18px;
+    background: #101219;
+}
+@media(max-width:700px) {
+    .exercise-list {
+        grid-template-columns: 1fr;
+    }
+    .workout-day-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+<script>
+/* ==========================================
+   قاعدة تمارين الأجهزة
+========================================== */
+const seifWorkoutPlans = [
+    {
+        focus: "صدر + ترايسبس",
+        exercises: [
+            {
+                ar: "جهاز ضغط الصدر",
+                en: "Chest Press Machine",
+                muscle: "عضلات الصدر",
+                sets: "4",
+                reps: "8–12",
+                rest: "90ث",
+                tip: "ثبت ظهرك على المقعد وادفع الجهاز بتحكم."
+            },
+            {
+                ar: "جهاز الفراشة",
+                en: "Pec Deck Machine",
+                muscle: "عضلات الصدر",
+                sets: "3",
+                reps: "12–15",
+                rest: "60ث",
+                tip: "ضم الذراعين ببطء واعصر عضلة الصدر."
+            },
+            {
+                ar: "جهاز ضغط الصدر العلوي",
+                en: "Incline Chest Press",
+                muscle: "أعلى الصدر",
+                sets: "3",
+                reps: "8–12",
+                rest: "90ث",
+                tip: "ادفع للأعلى مع الحفاظ على التحكم."
+            },
+            {
+                ar: "جهاز ترايسبس بالكابل",
+                en: "Cable Triceps Pushdown",
+                muscle: "الترايسبس",
+                sets: "3",
+                reps: "10–15",
+                rest: "60ث",
+                tip: "ثبت الكوعين بجانب الجسم."
+            },
+            {
+                ar: "جهاز تمديد الترايسبس",
+                en: "Triceps Extension Machine",
+                muscle: "الترايسبس",
+                sets: "3",
+                reps: "10–12",
+                rest: "60ث",
+                tip: "نفذ الحركة ببطء بدون تأرجح."
+            }
+        ]
+    },
+    {
+        focus: "ظهر + بايسبس",
+        exercises: [
+            {
+                ar: "جهاز السحب الأمامي",
+                en: "Lat Pulldown Machine",
+                muscle: "عضلات الظهر",
+                sets: "4",
+                reps: "8–12",
+                rest: "90ث",
+                tip: "اسحب المقبض ناحية أعلى صدرك."
+            },
+            {
+                ar: "جهاز التجديف",
+                en: "Seated Row Machine",
+                muscle: "منتصف الظهر",
+                sets: "4",
+                reps: "10–12",
+                rest: "90ث",
+                tip: "اسحب للخلف واضغط لوحي الكتف."
+            },
+            {
+                ar: "جهاز السحب الضيق",
+                en: "Close Grip Pulldown",
+                muscle: "الظهر",
+                sets: "3",
+                reps: "10–12",
+                rest: "75ث",
+                tip: "حافظ على صدرك مرفوعًا."
+            },
+            {
+                ar: "جهاز بايسبس",
+                en: "Biceps Curl Machine",
+                muscle: "البايسبس",
+                sets: "3",
+                reps: "10–15",
+                rest: "60ث",
+                tip: "لا تحرك الكوع أثناء التمرين."
+            },
+            {
+                ar: "جهاز البريشر",
+                en: "Preacher Curl Machine",
+                muscle: "البايسبس",
+                sets: "3",
+                reps: "10–12",
+                rest: "60ث",
+                tip: "انزل ببطء وارفع بتحكم."
+            }
+        ]
+    },
+    {
+        focus: "أرجل كاملة",
+        exercises: [
+            {
+                ar: "جهاز ضغط الأرجل",
+                en: "Leg Press Machine",
+                muscle: "الفخذين والأرجل",
+                sets: "4",
+                reps: "8–12",
+                rest: "120ث",
+                tip: "ثبت ظهرك ولا تقفل الركبة بعنف."
+            },
+            {
+                ar: "جهاز تمديد الأرجل",
+                en: "Leg Extension Machine",
+                muscle: "عضلات الفخذ الأمامية",
+                sets: "3",
+                reps: "12–15",
+                rest: "60ث",
+                tip: "ارفع الوزن بتحكم."
+            },
+            {
+                ar: "جهاز ثني الأرجل",
+                en: "Leg Curl Machine",
+                muscle: "عضلات الفخذ الخلفية",
+                sets: "3",
+                reps: "10–15",
+                rest: "60ث",
+                tip: "نفذ الحركة ببطء."
+            },
+            {
+                ar: "جهاز السمانة",
+                en: "Calf Raise Machine",
+                muscle: "عضلة السمانة",
+                sets: "4",
+                reps: "12–20",
+                rest: "60ث",
+                tip: "اصعد لأعلى وانزل ببطء."
+            },
+            {
+                ar: "جهاز الهاك سكوات",
+                en: "Hack Squat Machine",
+                muscle: "الفخذين والمؤخرة",
+                sets: "3",
+                reps: "8–12",
+                rest: "120ث",
+                tip: "حافظ على وضعية جسم ثابتة."
+            }
+        ]
+    },
+    {
+        focus: "أكتاف + ترابيس",
+        exercises: [
+            {
+                ar: "جهاز ضغط الكتف",
+                en: "Shoulder Press Machine",
+                muscle: "الأكتاف",
+                sets: "4",
+                reps: "8–12",
+                rest: "90ث",
+                tip: "لا تقفل الكوع بقوة."
+            },
+            {
+                ar: "جهاز الرفرفة الجانبية",
+                en: "Lateral Raise Machine",
+                muscle: "الكتف الجانبي",
+                sets: "4",
+                reps: "12–15",
+                rest: "60ث",
+                tip: "ارفع الذراعين بتحكم."
+            },
+            {
+                ar: "جهاز الرفرفة الخلفية",
+                en: "Rear Delt Machine",
+                muscle: "الكتف الخلفي",
+                sets: "3",
+                reps: "12–15",
+                rest: "60ث",
+                tip: "ركز على حركة الكتف."
+            },
+            {
+                ar: "جهاز الترابيس",
+                en: "Shrug Machine",
+                muscle: "الترابيس",
+                sets: "3",
+                reps: "10–15",
+                rest: "60ث",
+                tip: "ارفع الكتفين لأعلى بدون لف."
+            },
+            {
+                ar: "جهاز الكابل للوجه",
+                en: "Cable Face Pull",
+                muscle: "الكتف الخلفي",
+                sets: "3",
+                reps: "12–15",
+                rest: "60ث",
+                tip: "اسحب ناحية الوجه بتحكم."
+            }
+        ]
+    },
+    {
+        focus: "ذراع + تمارين إضافية",
+        exercises: [
+            {
+                ar: "جهاز بايسبس الكيرل",
+                en: "Biceps Curl Machine",
+                muscle: "البايسبس",
+                sets: "4",
+                reps: "10–12",
+                rest: "60ث",
+                tip: "ثبت الكوع وركز على العضلة."
+            },
+            {
+                ar: "جهاز ترايسبس",
+                en: "Triceps Machine",
+                muscle: "الترايسبس",
+                sets: "4",
+                reps: "10–12",
+                rest: "60ث",
+                tip: "حافظ على الحركة بطيئة."
+            },
+            {
+                ar: "جهاز الكابل للبايسبس",
+                en: "Cable Biceps Curl",
+                muscle: "البايسبس",
+                sets: "3",
+                reps: "12–15",
+                rest: "60ث",
+                tip: "لا تستخدم تأرجح الجسم."
+            },
+            {
+                ar: "جهاز الكابل للترايسبس",
+                en: "Cable Triceps Extension",
+                muscle: "الترايسبس",
+                sets: "3",
+                reps: "12–15",
+                rest: "60ث",
+                tip: "ثبت الكوعين بجانب جسمك."
+            },
+            {
+                ar: "جهاز الكابل المتعدد",
+                en: "Functional Trainer",
+                muscle: "تمرين شامل",
+                sets: "3",
+                reps: "10–15",
+                rest: "60ث",
+                tip: "استخدم وزنًا مناسبًا وحركة متحكمًا بها."
+            }
+        ]
+    }
+];
+/* ==========================================
+   أيام الأسبوع
+========================================== */
+const seifWeekDays = [
+    "السبت",
+    "الأحد",
+    "الاثنين",
+    "الثلاثاء",
+    "الأربعاء",
+    "الخميس",
+    "الجمعة"
+];
+/* ==========================================
+   إنشاء جدول التمرين
+========================================== */
+function generateSeifWorkout() {
+    const container =
+        document.getElementById(
+            "workoutDaysContainer"
+        );
+    const savedRestDays =
+        JSON.parse(
+            localStorage.getItem(
+                "seifFitRestDays"
+            )
+        ) || [];
+    if (
+        savedRestDays.length !== 2
+    ) {
+        container.innerHTML = `
+            <div class="empty-workout">
+                اختار يومين راحة أولًا من الجزء السابق 🔥
+            </div>
+        `;
+        return;
+    }
+    let workoutIndex = 0;
+    let html = "";
+    seifWeekDays.forEach(
+        day => {
+            if (
+                savedRestDays.includes(
+                    day
+                )
+            ) {
+                html += `
+                    <div class="rest-day-card">
+                        <span class="rest-icon">
+                            🛌
+                        </span>
+                        <strong>
+                            ${day} — راحة
+                        </strong>
+                        <p>
+                            استشفاء ونوم ومياه كفاية 💙
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+            const workout =
+                seifWorkoutPlans[
+                    workoutIndex
+                ];
+            workoutIndex++;
+            html += `
+                <div class="workout-day-card">
+                    <div class="workout-day-header">
+                        <div class="workout-day-title">
+                            📅 ${day}
+                        </div>
+                        <div class="workout-day-focus">
+                            ${workout.focus}
+                        </div>
+                    </div>
+                    <div class="exercise-list">
+                        ${
+                            workout.exercises
+                            .map(
+                                (
+                                    exercise,
+                                    index
+                                ) => `
+                                    <div
+                                        class="exercise-card"
+                                    >
+                                        <div
+                                            class="exercise-number"
+                                        >
+                                            ${
+                                                index + 1
+                                            }
+                                        </div>
+                                        <div
+                                            class="exercise-machine"
+                                        >
+                                            ${
+                                                exercise.ar
+                                            }
+                                        </div>
+                                        <div
+                                            class="exercise-english"
+                                        >
+                                            ${
+                                                exercise.en
+                                            }
+                                        </div>
+                                        <div
+                                            class="exercise-muscle"
+                                        >
+                                            🎯 العضلة:
+                                            ${
+                                                exercise.muscle
+                                            }
+                                        </div>
+                                        <div
+                                            class="exercise-details"
+                                        >
+                                            <div
+                                                class="exercise-detail"
+                                            >
+                                                <strong>
+                                                    ${
+                                                        exercise.sets
+                                                    }
+                                                </strong>
+                                                <span>
+                                                    مجموعات
+                                                </span>
+                                            </div>
+                                            <div
+                                                class="exercise-detail"
+                                            >
+                                                <strong>
+                                                    ${
+                                                        exercise.reps
+                                                    }
+                                                </strong>
+                                                <span>
+                                                    عدة
+                                                </span>
+                                            </div>
+                                            <div
+                                                class="exercise-detail"
+                                            >
+                                                <strong>
+                                                    ${
+                                                        exercise.rest
+                                                    }
+                                                </strong>
+                                                <span>
+                                                    راحة
+                                                </span>
+                                            </div>
+                                        </div>
+                                        <div
+                                            class="exercise-tip"
+                                        >
+                                            💡
+                                            ${
+                                                exercise.tip
+                                            }
+                                        </div>
+                                    </div>
+                                `
+                            )
+                            .join("")
+                        }
+                    </div>
+                </div>
+            `;
+        }
+    );
+    container.innerHTML =
+        html;
+    localStorage.setItem(
+        "seifFitWorkout",
+        JSON.stringify(
+            html
+        )
+    );
+}
+/* ==========================================
+   تشغيل تلقائي
+========================================== */
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+        generateSeifWorkout();
+        window.addEventListener(
+            "seifRestDaysSaved",
+            generateSeifWorkout
+        );
+    }
+);
+</script><!-- ==========================================
+     SEIF FIT
+     CODE 4 — SMART NUTRITION SYSTEM
+========================================== -->
+<section class="card" id="nutritionSystem">
+<div class="card-title">
+    <div class="card-icon">
+        🍽️
+    </div>
+    نظامك الغذائي الذكي
+</div>
+<div id="nutritionContent">
+    <div class="nutrition-loading">
+        احفظ بياناتك أولًا ليتم إنشاء نظامك الغذائي 🔥
+    </div>
+</div>
+</section>
+<style>
+.nutrition-loading {
+    padding: 30px;
+    text-align: center;
+    color: #9ca3af;
+    border-radius: 18px;
+    background: #101219;
+}
+.nutrition-summary {
+    display: grid;
+    grid-template-columns:
+        repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 22px;
+}
+.nutrition-stat {
+    padding: 18px 10px;
+    text-align: center;
+    border-radius: 17px;
+    background: #11131b;
+    border: 1px solid
+        rgba(255,255,255,.07);
+}
+.nutrition-stat strong {
+    display: block;
+    color: #c4b5fd;
+    font-size: 20px;
+}
+.nutrition-stat span {
+    display: block;
+    margin-top: 7px;
+    color: #9ca3af;
+    font-size: 10px;
+}
+.nutrition-goal {
+    margin-bottom: 22px;
+    padding: 17px;
+    text-align: center;
+    border-radius: 17px;
+    color: #ddd6fe;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124,58,237,.16),
+            rgba(219,39,119,.10)
+        );
+    font-size: 16px;
+    font-weight: bold;
+}
+.meals-title {
+    margin-bottom: 15px;
+    font-size: 20px;
+    font-weight: 900;
+}
+.meals-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, 1fr);
+    gap: 14px;
+}
+.meal-card {
+    padding: 18px;
+    border-radius: 18px;
+    background: #11131b;
+    border: 1px solid
+        rgba(255,255,255,.07);
+}
+.meal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+.meal-name {
+    font-size: 16px;
+    font-weight: 900;
+}
+.meal-time {
+    color: #c4b5fd;
+    font-size: 11px;
+}
+.meal-food {
+    padding-right: 18px;
+    color: #d1d5db;
+    line-height: 2;
+    font-size: 12px;
+}
+.meal-tag {
+    display: inline-block;
+    margin-top: 13px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    color: #d8b4fe;
+    background:
+        rgba(124,58,237,.13);
+    font-size: 10px;
+}
+.nutrition-warning {
+    margin-top: 18px;
+    padding: 15px;
+    color: #cbd5e1;
+    line-height: 1.8;
+    border-radius: 15px;
+    background:
+        rgba(255,255,255,.04);
+    font-size: 11px;
+}
+@media(max-width:700px) {
+    .nutrition-summary {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+    .meals-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<script>
+/* ==========================================
+   أسماء الأهداف
+========================================== */
+const seifNutritionGoalNames = {
+    bulk:
+        "💪 تضخيم — زيادة العضلات والقوة",
+    cut:
+        "🔥 تنشيف — تنظيم الدهون مع الحفاظ على القوة",
+    maintain:
+        "⚖️ تثبيت — الحفاظ على الوزن واللياقة"
+};
+/* ==========================================
+   وجبات التضخيم
+========================================== */
+const seifBulkMeals = [
+    {
+        name: "الفطار",
+        time: "08:00",
+        foods: [
+            "بيض أو مصدر بروتين مناسب",
+            "شوفان أو خبز أو مصدر كربوهيدرات",
+            "فاكهة",
+            "لبن أو زبادي"
+        ],
+        tag: "بروتين + طاقة"
+    },
+    {
+        name: "سناك 1",
+        time: "11:00",
+        foods: [
+            "زبادي أو لبن",
+            "فاكهة",
+            "مكسرات بكمية مناسبة"
+        ],
+        tag: "سناك متوازن"
+    },
+    {
+        name: "الغداء",
+        time: "14:00",
+        foods: [
+            "فراخ أو سمك أو لحم أو مصدر بروتين",
+            "أرز أو مكرونة أو بطاطس",
+            "خضار وسلطة"
+        ],
+        tag: "وجبة أساسية"
+    },
+    {
+        name: "قبل التمرين",
+        time: "قبل التمرين",
+        foods: [
+            "فاكهة مثل الموز",
+            "مصدر كربوهيدرات",
+            "ماء كفاية"
+        ],
+        tag: "طاقة للتمرين"
+    },
+    {
+        name: "بعد التمرين",
+        time: "بعد التمرين",
+        foods: [
+            "مصدر بروتين",
+            "أرز أو بطاطس أو خبز",
+            "خضار أو سلطة"
+        ],
+        tag: "استشفاء العضلات"
+    },
+    {
+        name: "العشاء",
+        time: "المساء",
+        foods: [
+            "مصدر بروتين",
+            "خبز أو بطاطس أو مصدر كربوهيدرات",
+            "خضار أو فاكهة"
+        ],
+        tag: "وجبة متوازنة"
+    }
+];
+/* ==========================================
+   وجبات التنشيف
+========================================== */
+const seifCutMeals = [
+    {
+        name: "الفطار",
+        time: "08:00",
+        foods: [
+            "بيض أو مصدر بروتين",
+            "شوفان أو خبز بكمية مناسبة",
+            "فاكهة"
+        ],
+        tag: "شبع + بروتين"
+    },
+    {
+        name: "سناك",
+        time: "11:00",
+        foods: [
+            "زبادي",
+            "فاكهة"
+        ],
+        tag: "خفيف"
+    },
+    {
+        name: "الغداء",
+        time: "14:00",
+        foods: [
+            "مصدر بروتين",
+            "أرز أو بطاطس بكمية مناسبة",
+            "كمية جيدة من الخضار والسلطة"
+        ],
+        tag: "مشبع ومتوازن"
+    },
+    {
+        name: "قبل التمرين",
+        time: "قبل التمرين",
+        foods: [
+            "فاكهة",
+            "مصدر كربوهيدرات مناسب",
+            "ماء"
+        ],
+        tag: "طاقة"
+    },
+    {
+        name: "بعد التمرين",
+        time: "بعد التمرين",
+        foods: [
+            "مصدر بروتين",
+            "كربوهيدرات حسب احتياجك",
+            "خضار"
+        ],
+        tag: "استشفاء"
+    },
+    {
+        name: "العشاء",
+        time: "المساء",
+        foods: [
+            "مصدر بروتين",
+            "خضار أو سلطة",
+            "مصدر كربوهيدرات حسب احتياجك"
+        ],
+        tag: "وجبة متوازنة"
+    }
+];
+/* ==========================================
+   وجبات التثبيت
+========================================== */
+const seifMaintainMeals = [
+    {
+        name: "الفطار",
+        time: "08:00",
+        foods: [
+            "بيض أو مصدر بروتين",
+            "خبز أو شوفان",
+            "فاكهة"
+        ],
+        tag: "بداية متوازنة"
+    },
+    {
+        name: "سناك",
+        time: "11:00",
+        foods: [
+            "زبادي",
+            "فاكهة أو مكسرات بكمية مناسبة"
+        ],
+        tag: "سناك"
+    },
+    {
+        name: "الغداء",
+        time: "14:00",
+        foods: [
+            "مصدر بروتين",
+            "أرز أو مكرونة أو بطاطس",
+            "خضار وسلطة"
+        ],
+        tag: "وجبة متوازنة"
+    },
+    {
+        name: "قبل التمرين",
+        time: "قبل التمرين",
+        foods: [
+            "فاكهة",
+            "مصدر كربوهيدرات مناسب"
+        ],
+        tag: "طاقة"
+    },
+    {
+        name: "بعد التمرين",
+        time: "بعد التمرين",
+        foods: [
+            "مصدر بروتين",
+            "مصدر كربوهيدرات",
+            "خضار"
+        ],
+        tag: "استشفاء"
+    },
+    {
+        name: "العشاء",
+        time: "المساء",
+        foods: [
+            "مصدر بروتين",
+            "خبز أو بطاطس أو أرز حسب احتياجك",
+            "خضار"
+        ],
+        tag: "توازن"
+    }
+];
+/* ==========================================
+   حساب الاحتياجات بشكل تقريبي
+========================================== */
+function calculateSeifNutrition(
+    profile
+) {
+    const weight =
+        Number(
+            profile.weight
+        );
+    const height =
+        Number(
+            profile.height
+        );
+    const age =
+        Number(
+            profile.age
+        );
+    let calories =
+        (
+            10 * weight
+            +
+            6.25 * height
+            -
+            5 * age
+            +
+            5
+        )
+        *
+        1.55;
+    if (
+        profile.goal === "bulk"
+    ) {
+        calories += 250;
+    }
+    if (
+        profile.goal === "cut"
+    ) {
+        calories -= 200;
+    }
+    const protein =
+        Math.round(
+            weight * 1.5
+        );
+    const carbs =
+        Math.round(
+            calories * .50 / 4
+        );
+    const fats =
+        Math.round(
+            calories * .25 / 9
+        );
+    const water =
+        Math.round(
+            weight * 35
+        );
+    return {
+        calories:
+            Math.round(
+                calories
+            ),
+        protein,
+        carbs,
+        fats,
+        water
+    };
+}
+/* ==========================================
+   عرض النظام الغذائي
+========================================== */
+function renderSeifNutrition() {
+    const container =
+        document.getElementById(
+            "nutritionContent"
+        );
+    if (!container) {
+        return;
+    }
+    const profile =
+        JSON.parse(
+            localStorage.getItem(
+                "seifFitProfile"
+            )
+        ) || {};
+    if (
+        !profile.weight ||
+        !profile.height ||
+        !profile.age ||
+        !profile.goal
+    ) {
+        container.innerHTML = `
+            <div class="nutrition-loading">
+                اكتب بياناتك واحفظها في أول جزء من البرنامج 🔥
+            </div>
+        `;
+        return;
+    }
+    const nutrition =
+        calculateSeifNutrition(
+            profile
+        );
+    let meals;
+    if (
+        profile.goal === "bulk"
+    ) {
+        meals =
+            seifBulkMeals;
+    }
+    else if (
+        profile.goal === "cut"
+    ) {
+        meals =
+            seifCutMeals;
+    }
+    else {
+        meals =
+            seifMaintainMeals;
+    }
+    container.innerHTML = `
+        <div class="nutrition-goal">
+            ${
+                seifNutritionGoalNames[
+                    profile.goal
+                ]
+            }
+        </div>
+        <div class="nutrition-summary">
+            <div class="nutrition-stat">
+                <strong>
+                    ${
+                        nutrition.calories
+                    }
+                </strong>
+                <span>
+                    سعر حراري تقريبي
+                </span>
+            </div>
+            <div class="nutrition-stat">
+                <strong>
+                    ${
+                        nutrition.protein
+                    }g
+                </strong>
+                <span>
+                    بروتين تقريبي
+                </span>
+            </div>
+            <div class="nutrition-stat">
+                <strong>
+                    ${
+                        nutrition.carbs
+                    }g
+                </strong>
+                <span>
+                    كربوهيدرات تقريبية
+                </span>
+            </div>
+            <div class="nutrition-stat">
+                <strong>
+                    ${
+                        nutrition.water
+                    }ml
+                </strong>
+                <span>
+                    ماء تقريبي
+                </span>
+            </div>
+        </div>
+        <div class="meals-title">
+            🍽️ وجباتك المقترحة
+        </div>
+        <div class="meals-grid">
+            ${
+                meals.map(
+                    meal => `
+                        <div class="meal-card">
+                            <div class="meal-header">
+                                <div class="meal-name">
+                                    ${
+                                        meal.name
+                                    }
+                                </div>
+                                <div class="meal-time">
+                                    ${
+                                        meal.time
+                                    }
+                                </div>
+                            </div>
+                            <ul class="meal-food">
+                                ${
+                                    meal.foods
+                                    .map(
+                                        food => `
+                                            <li>
+                                                ${
+                                                    food
+                                                }
+                                            </li>
+                                        `
+                                    )
+                                    .join("")
+                                }
+                            </ul>
+                            <div class="meal-tag">
+                                ${
+                                    meal.tag
+                                }
+                            </div>
+                        </div>
+                    `
+                )
+                .join("")
+            }
+        </div>
+        <div class="nutrition-warning">
+            💡 الأرقام تقريبية وليست وصفة طبية.
+            وبما إن السن صغير، ممنوع تعمل حرمان شديد من الأكل أو تنشيف قاسي.
+            ركز على الأكل المتنوع والنوم والمياه، ولو عندك مشكلة صحية اسأل شخصًا بالغًا موثوقًا أو مختصًا.
+        </div>
+    `;
+}
+document.addEventListener(
+    "DOMContentLoaded",
+    renderSeifNutrition
+);
+window.addEventListener(
+    "seifProfileSaved",
+    renderSeifNutrition
+);
+</script><!-- ==========================================
+     SEIF FIT
+     CODE 5 — DASHBOARD + WORKOUT TIMER
+========================================== -->
+<section class="card" id="seifDashboard">
+<div class="dashboard-hero">
+    <div>
+        <div
+            class="dashboard-greeting"
+            id="dashboardGreeting"
+        >
+            أهلاً يا Seif 🔥
+        </div>
+        <div class="dashboard-subtitle">
+            جاهز تكسر تمرينك النهارده؟
+        </div>
+    </div>
+    <div class="dashboard-logo">
+        𝑺𝑬𝑰𝑭
+    </div>
+</div>
+<div class="dashboard-stats">
+    <div class="dashboard-stat">
+        <div>
+            ⚖️
+        </div>
+        <strong id="dashWeight">
+            --
+        </strong>
+        <span>
+            الوزن
+        </span>
+    </div>
+    <div class="dashboard-stat">
+        <div>
+            📏
+        </div>
+        <strong id="dashHeight">
+            --
+        </strong>
+        <span>
+            الطول
+        </span>
+    </div>
+    <div class="dashboard-stat">
+        <div>
+            🎯
+        </div>
+        <strong id="dashGoal">
+            --
+        </strong>
+        <span>
+            الهدف
+        </span>
+    </div>
+    <div class="dashboard-stat">
+        <div>
+            📅
+        </div>
+        <strong id="dashTrainingDays">
+            5
+        </strong>
+        <span>
+            أيام التمرين
+        </span>
+    </div>
+</div>
+<div class="dashboard-rest-box">
+    <strong>
+        🛌 أيام راحتك
+    </strong>
+    <div
+        id="dashboardRestDays"
+    >
+        --
+    </div>
+</div>
+<div class="progress-section">
+    <div class="progress-header">
+        <strong>
+            تقدمك في SEIF FIT
+        </strong>
+        <span id="seifProgressText">
+            0%
+        </span>
+    </div>
+    <div class="progress-bar">
+        <div
+            id="seifProgressFill"
+            class="progress-fill"
+        ></div>
+    </div>
+    <div class="progress-actions">
+        <button
+            onclick="increaseSeifProgress()"
+        >
+            ✅ خلصت تمرينة
+        </button>
+        <button
+            onclick="resetSeifProgress()"
+        >
+            🔄 تصفير التقدم
+        </button>
+    </div>
+</div>
+<div class="motivation-box">
+    <div class="motivation-icon">
+        ⚡
+    </div>
+    <div>
+        <strong>
+            رسالة اليوم
+        </strong>
+        <p
+            id="seifMotivation"
+        >
+            كل تمرينة بتقربك من هدفك 🔥
+        </p>
+    </div>
+</div>
+</section>
+<section class="card" id="seifTimerSection">
+<div class="card-title">
+    <div class="card-icon">
+        ⏱️
+    </div>
+    مؤقت التمرين
+</div>
+<div class="timer-description">
+    استخدمه لحساب وقت مجموعتك أو الراحة بين المجموعات.
+</div>
+<div class="timer-display">
+    <span id="timerMinutes">
+        00
+    </span>
+    :
+    <span id="timerSeconds">
+        30
+    </span>
+</div>
+<div
+    class="timer-status"
+    id="timerStatus"
+>
+    جاهز للتمرين 💪
+</div>
+<div class="timer-buttons">
+    <button
+        class="timer-btn start"
+        onclick="startSeifTimer()"
+    >
+        ▶️ ابدأ
+    </button>
+    <button
+        class="timer-btn pause"
+        onclick="pauseSeifTimer()"
+    >
+        ⏸️ إيقاف
+    </button>
+    <button
+        class="timer-btn reset"
+        onclick="resetSeifTimer()"
+    >
+        🔄 إعادة
+    </button>
+</div>
+</section>
+<style>
+.dashboard-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px;
+    margin-bottom: 18px;
+    border-radius: 22px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124,58,237,.25),
+            rgba(219,39,119,.12)
+        );
+}
+.dashboard-greeting {
+    font-size: 25px;
+    font-weight: 900;
+}
+.dashboard-subtitle {
+    margin-top: 8px;
+    color: #a1a1aa;
+    font-size: 12px;
+}
+.dashboard-logo {
+    color: #c4b5fd;
+    font-size: 30px;
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+.dashboard-stats {
+    display: grid;
+    grid-template-columns:
+        repeat(4, 1fr);
+    gap: 12px;
+}
+.dashboard-stat {
+    padding: 17px 8px;
+    text-align: center;
+    border-radius: 17px;
+    background: #11131b;
+    border: 1px solid
+        rgba(255,255,255,.07);
+}
+.dashboard-stat > div {
+    margin-bottom: 7px;
+    font-size: 22px;
+}
+.dashboard-stat strong {
+    display: block;
+    color: #c4b5fd;
+    font-size: 17px;
+}
+.dashboard-stat span {
+    display: block;
+    margin-top: 5px;
+    color: #9ca3af;
+    font-size: 10px;
+}
+.dashboard-rest-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-top: 15px;
+    padding: 16px;
+    border-radius: 16px;
+    background:
+        rgba(96,165,250,.08);
+    border: 1px solid
+        rgba(96,165,250,.13);
+}
+.dashboard-rest-box strong {
+    color: #bfdbfe;
+}
+#dashboardRestDays {
+    color: #dbeafe;
+    font-size: 13px;
+}
+.progress-section {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 18px;
+    background: #11131b;
+}
+.progress-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+.progress-header span {
+    color: #c4b5fd;
+}
+.progress-bar {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #272936;
+}
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            90deg,
+            #7c3aed,
+            #db2777
+        );
+    transition: width .5s ease;
+}
+.progress-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+.progress-actions button {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    color: white;
+    background: #272936;
+    font-size: 11px;
+}
+.motivation-box {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 18px;
+    padding: 17px;
+    border-radius: 17px;
+    background:
+        rgba(236,72,153,.08);
+    border: 1px solid
+        rgba(236,72,153,.14);
+}
+.motivation-icon {
+    font-size: 29px;
+}
+.motivation-box strong {
+    color: #f9a8d4;
+}
+.motivation-box p {
+    margin-top: 6px;
+    color: #c5c9d2;
+    font-size: 12px;
+}
+.timer-description {
+    margin-bottom: 12px;
+    color: #9ca3af;
+    font-size: 12px;
+}
+.timer-display {
+    padding: 18px 0 5px;
+    text-align: center;
+    color: #c4b5fd;
+    font-size: 70px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+.timer-status {
+    margin-bottom: 20px;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 13px;
+}
+.timer-buttons {
+    display: grid;
+    grid-template-columns:
+        repeat(3, 1fr);
+    gap: 10px;
+}
+.timer-btn {
+    padding: 14px 8px;
+    border: none;
+    border-radius: 13px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+.timer-btn.start {
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #6d28d9
+        );
+}
+.timer-btn.pause {
+    background: #272936;
+}
+.timer-btn.reset {
+    background: #3f1d2e;
+}
+@media(max-width:700px) {
+    .dashboard-hero {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .dashboard-stats {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+    .progress-actions {
+        flex-direction: column;
+    }
+    .timer-display {
+        font-size: 55px;
+    }
+}
+</style>
+<script>
+/* ==========================================
+   أسماء الأهداف
+========================================== */
+const seifGoalNamesDashboard = {
+    bulk: "تضخيم",
+    cut: "تنشيف",
+    maintain: "تثبيت"
+};
+/* ==========================================
+   الرسائل التحفيزية
+========================================== */
+const seifMotivationMessages = [
+    "كل تمرينة بتقربك من هدفك 🔥",
+    "الاستمرارية أهم من البداية القوية 💪",
+    "النهارده فرصة جديدة تبقى أقوى ⚡",
+    "ركز على تقدمك أنت 🏆",
+    "التزامك النهارده هو قوتك بكرة 🚀",
+    "مفيش نتيجة من غير استمرارية 🔥"
+];
+/* ==========================================
+   عرض الداشبورد
+========================================== */
+function renderSeifDashboard() {
+    const profile =
+        JSON.parse(
+            localStorage.getItem(
+                "seifFitProfile"
+            )
+        ) || {};
+    const greeting =
+        document.getElementById(
+            "dashboardGreeting"
+        );
+    const weight =
+        document.getElementById(
+            "dashWeight"
+        );
+    const height =
+        document.getElementById(
+            "dashHeight"
+        );
+    const goal =
+        document.getElementById(
+            "dashGoal"
+        );
+    const restDays =
+        document.getElementById(
+            "dashboardRestDays"
+        );
+    if (
+        profile.name
+    ) {
+        greeting.textContent =
+            `أهلاً يا ${profile.name} 🔥`;
+    }
+    if (
+        profile.weight
+    ) {
+        weight.textContent =
+            `${profile.weight} kg`;
+    }
+    if (
+        profile.height
+    ) {
+        height.textContent =
+            `${profile.height} cm`;
+    }
+    if (
+        profile.goal
+    ) {
+        goal.textContent =
+            seifGoalNamesDashboard[
+                profile.goal
+            ] || "--";
+    }
+    const savedRestDays =
+        profile.restDays ||
+        JSON.parse(
+            localStorage.getItem(
+                "seifFitRestDays"
+            )
+        ) || [];
+    if (
+        savedRestDays.length
+    ) {
+        restDays.textContent =
+            savedRestDays.join(" • ");
+    }
+    const randomMessage =
+        seifMotivationMessages[
+            Math.floor(
+                Math.random() *
+                seifMotivationMessages.length
+            )
+        ];
+    document.getElementById(
+        "seifMotivation"
+    ).textContent =
+        randomMessage;
+    renderSeifProgress();
+}
+/* ==========================================
+   التقدم
+========================================== */
+function renderSeifProgress() {
+    const progress =
+        Number(
+            localStorage.getItem(
+                "seifFitProgress"
+            )
+        ) || 0;
+    document.getElementById(
+        "seifProgressFill"
+    ).style.width =
+        `${progress}%`;
+    document.getElementById(
+        "seifProgressText"
+    ).textContent =
+        `${progress}%`;
+}
+function increaseSeifProgress() {
+    let progress =
+        Number(
+            localStorage.getItem(
+                "seifFitProgress"
+            )
+        ) || 0;
+    progress =
+        Math.min(
+            100,
+            progress + 5
+        );
+    localStorage.setItem(
+        "seifFitProgress",
+        progress
+    );
+    renderSeifProgress();
+}
+function resetSeifProgress() {
+    localStorage.setItem(
+        "seifFitProgress",
+        0
+    );
+    renderSeifProgress();
+}
+/* ==========================================
+   المؤقت
+========================================== */
+let seifTimerSeconds = 30;
+let seifTimerInterval = null;
+function updateSeifTimerDisplay() {
+    const minutes =
+        Math.floor(
+            seifTimerSeconds / 60
+        );
+    const seconds =
+        seifTimerSeconds % 60;
+    document.getElementById(
+        "timerMinutes"
+    ).textContent =
+        String(
+            minutes
+        ).padStart(
+            2,
+            "0"
+        );
+    document.getElementById(
+        "timerSeconds"
+    ).textContent =
+        String(
+            seconds
+        ).padStart(
+            2,
+            "0"
+        );
+}
+function startSeifTimer() {
+    if (
+        seifTimerInterval
+    ) {
+        return;
+    }
+    document.getElementById(
+        "timerStatus"
+    ).textContent =
+        "التمرين شغال 💪";
+    seifTimerInterval =
+        setInterval(
+            () => {
+                if (
+                    seifTimerSeconds <= 0
+                ) {
+                    clearInterval(
+                        seifTimerInterval
+                    );
+                    seifTimerInterval =
+                        null;
+                    document.getElementById(
+                        "timerStatus"
+                    ).textContent =
+                        "خلصت الجولة 🔥";
+                    return;
+                }
+                seifTimerSeconds--;
+                updateSeifTimerDisplay();
+            },
+            1000
+        );
+}
+function pauseSeifTimer() {
+    clearInterval(
+        seifTimerInterval
+    );
+    seifTimerInterval =
+        null;
+    document.getElementById(
+        "timerStatus"
+    ).textContent =
+        "المؤقت متوقف ⏸️";
+}
+function resetSeifTimer() {
+    clearInterval(
+        seifTimerInterval
+    );
+    seifTimerInterval =
+        null;
+    seifTimerSeconds = 30;
+    updateSeifTimerDisplay();
+    document.getElementById(
+        "timerStatus"
+    ).textContent =
+        "جاهز للتمرين 💪";
+}
+document.addEventListener(
+    "DOMContentLoaded",
+    () => {
+        renderSeifDashboard();
+        updateSeifTimerDisplay();
+    }
+);
+window.addEventListener(
+    "seifProfileSaved",
+    renderSeifDashboard
+);
+window.addEventListener(
+    "seifRestDaysSaved",
+    renderSeifDashboard
+);
+</script><!-- ==========================================
+     SEIF FIT
+     CODE 6 — PRO FITNESS EXPERIENCE
+========================================== -->
+<section class="card" id="seifProSystem">
+<div class="seif-pro-header">
+    <div>
+        <div class="seif-pro-title">
+            𝑺𝑬𝑰𝑭 𝑭𝑰𝑻
+        </div>
+        <div class="seif-pro-subtitle">
+            Train • Track • Improve
+        </div>
+    </div>
+    <div class="seif-level-badge">
+        <span id="seifLevelIcon">
+            🥉
+        </span>
+        <strong id="seifLevelName">
+            Beginner
+        </strong>
+    </div>
+</div>
+<!-- XP SYSTEM -->
+<div class="seif-xp-box">
+    <div class="seif-xp-header">
+        <strong>
+            ⚡ XP Progress
+        </strong>
+        <span>
+            <b id="seifXPCurrent">
+                0
+            </b>
+            /
+            <b id="seifXPNext">
+                1000
+            </b>
+            XP
+        </span>
+    </div>
+    <div class="seif-xp-bar">
+        <div
+            id="seifXPFill"
+        ></div>
+    </div>
+    <div
+        id="seifXPMessage"
+        class="seif-xp-message"
+    >
+        ابدأ أول تمرينة عشان تكسب XP 🔥
+    </div>
+</div>
+<!-- STREAK -->
+<div class="seif-streak-card">
+    <div class="streak-fire">
+        🔥
+    </div>
+    <div>
+        <strong>
+            Training Streak
+        </strong>
+        <span>
+            التزامك الحالي
+        </span>
+    </div>
+    <div
+        class="streak-number"
+        id="seifStreak"
+    >
+        0
+    </div>
+    <div>
+        يوم
+    </div>
+</div>
+<!-- WORKOUT CONTROL -->
+<div class="seif-workout-control">
+    <div class="seif-control-title">
+        🏋️ وضع التمرين
+    </div>
+    <div
+        id="seifCurrentWorkout"
+        class="seif-current-workout"
+    >
+        اختار تمرين من جدولك للبدء
+    </div>
+    <button
+        class="seif-start-workout-btn"
+        onclick="startSeifWorkoutMode()"
+    >
+        🔥 START WORKOUT
+    </button>
+</div>
+<!-- ACHIEVEMENTS -->
+<div class="seif-section-title">
+    🏆 إنجازاتك
+</div>
+<div
+    id="seifAchievements"
+    class="seif-achievements"
+></div>
+<!-- WEIGHT TRACKER -->
+<div class="seif-section-title">
+    ⚖️ متابعة الوزن
+</div>
+<div class="seif-weight-tracker">
+    <div class="seif-weight-input-row">
+        <input
+            id="seifNewWeight"
+            type="number"
+            placeholder="اكتب وزنك الحالي بالكيلو"
+        />
+        <button
+            onclick="addSeifWeight()"
+        >
+            حفظ الوزن
+        </button>
+    </div>
+    <div
+        id="seifWeightHistory"
+        class="seif-weight-history"
+    ></div>
+</div>
+<!-- WEEKLY RECORD -->
+<div class="seif-section-title">
+    📅 سجل التمرينات
+</div>
+<div
+    id="seifWorkoutHistory"
+    class="seif-workout-history"
+></div>
+<!-- MOTIVATION -->
+<div class="seif-pro-motivation">
+    <div>
+        💬
+    </div>
+    <p
+        id="seifProMotivation"
+    >
+        أنت مش محتاج تكون مثالي، أنت محتاج تستمر 🔥
+    </p>
+</div>
+</section>
+<!-- WORKOUT MODE MODAL -->
+<div
+id="seifWorkoutModal"
+class="seif-modal"
+<div class="seif-modal-content">
+    <button
+        class="seif-close-modal"
+        onclick="closeSeifWorkoutMode()"
+    >
+        ×
+    </button>
+    <div class="seif-modal-icon">
+        🏋️
+    </div>
+    <h2>
+        SEIF WORKOUT MODE
+    </h2>
+    <div
+        id="seifModalExerciseName"
+        class="seif-modal-exercise"
+    >
+        التمرين
+    </div>
+    <div class="seif-modal-info">
+        <div>
+            <strong
+                id="seifModalSets"
+            >
+                3
+            </strong>
+            <span>
+                مجموعات
+            </span>
+        </div>
+        <div>
+            <strong
+                id="seifModalReps"
+            >
+                10–12
+            </strong>
+            <span>
+                عدة
+            </span>
+        </div>
+    </div>
+    <div
+        id="seifWorkoutTimer"
+        class="seif-workout-timer"
+    >
+        60
+    </div>
+    <div
+        id="seifModalStatus"
+        class="seif-modal-status"
+    >
+        جاهز؟
+    </div>
+    <div class="seif-modal-buttons">
+        <button
+            onclick="startSeifWorkoutTimer()"
+        >
+            ▶️ ابدأ
+        </button>
+        <button
+            onclick="completeSeifWorkout()"
+        >
+            ✅ خلصت
+        </button>
+    </div>
+</div>
+</div>
+<style>
+.seif-pro-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 25px;
+    border-radius: 24px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124,58,237,.25),
+            rgba(219,39,119,.15)
+        );
+}
+.seif-pro-title {
+    font-size: 34px;
+    font-weight: 900;
+    letter-spacing: 5px;
+}
+.seif-pro-subtitle {
+    margin-top: 7px;
+    color: #a1a1aa;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+.seif-level-badge {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 14px;
+    border-radius: 14px;
+    background: rgba(255,255,255,.06);
+}
+.seif-level-badge span {
+    font-size: 23px;
+}
+.seif-level-badge strong {
+    color: #ddd6fe;
+    font-size: 11px;
+}
+.seif-xp-box {
+    margin-top: 18px;
+    padding: 18px;
+    border-radius: 18px;
+    background: #11131b;
+}
+.seif-xp-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+    font-size: 12px;
+}
+.seif-xp-header span {
+    color: #a78bfa;
+}
+.seif-xp-bar {
+    height: 12px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #272936;
+}
+.seif-xp-bar div {
+    width: 0%;
+    height: 100%;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            90deg,
+            #7c3aed,
+            #db2777
+        );
+    transition: width .5s;
+}
+.seif-xp-message {
+    margin-top: 10px;
+    color: #9ca3af;
+    font-size: 11px;
+}
+.seif-streak-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 15px;
+    padding: 17px;
+    border-radius: 18px;
+    background:
+        rgba(234,88,12,.08);
+    border: 1px solid
+        rgba(234,88,12,.14);
+}
+.streak-fire {
+    font-size: 32px;
+}
+.seif-streak-card strong {
+    display: block;
+    color: #fed7aa;
+}
+.seif-streak-card span {
+    display: block;
+    margin-top: 5px;
+    color: #9ca3af;
+    font-size: 10px;
+}
+.streak-number {
+    margin-left: auto;
+    color: #fdba74;
+    font-size: 28px;
+    font-weight: 900;
+}
+.seif-section-title {
+    margin-top: 25px;
+    margin-bottom: 13px;
+    font-size: 19px;
+    font-weight: 900;
+}
+.seif-workout-control {
+    margin-top: 18px;
+    padding: 20px;
+    text-align: center;
+    border-radius: 20px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(16,185,129,.10),
+            rgba(124,58,237,.10)
+        );
+}
+.seif-control-title {
+    font-size: 18px;
+    font-weight: 900;
+}
+.seif-current-workout {
+    margin: 12px 0 16px;
+    color: #a1a1aa;
+    font-size: 12px;
+}
+.seif-start-workout-btn {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    color: white;
+    background:
+        linear-gradient(
+            135deg,
+            #7c3aed,
+            #db2777
+        );
+    font-weight: 900;
+}
+.seif-achievements {
+    display: grid;
+    grid-template-columns:
+        repeat(3, 1fr);
+    gap: 12px;
+}
+.seif-achievement {
+    padding: 16px 8px;
+    text-align: center;
+    border-radius: 16px;
+    background: #11131b;
+    border: 1px solid
+        rgba(255,255,255,.07);
+    opacity: .4;
+}
+.seif-achievement.unlocked {
+    opacity: 1;
+    border-color: #a78bfa;
+    background:
+        rgba(124,58,237,.12);
+}
+.seif-achievement-icon {
+    font-size: 28px;
+}
+.seif-achievement-name {
+    margin-top: 8px;
+    color: #ddd6fe;
+    font-size: 10px;
+    font-weight: bold;
+}
+.seif-weight-tracker {
+    padding: 18px;
+    border-radius: 18px;
+    background: #11131b;
+}
+.seif-weight-input-row {
+    display: flex;
+    gap: 10px;
+}
+.seif-weight-input-row input {
+    flex: 1;
+    min-width: 0;
+    padding: 13px;
+    border: none;
+    outline: none;
+    border-radius: 11px;
+    color: white;
+    background: #272936;
+}
+.seif-weight-input-row button {
+    padding: 13px;
+    border: none;
+    border-radius: 11px;
+    cursor: pointer;
+    color: white;
+    background: #7c3aed;
+}
+.seif-weight-history {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 14px;
+}
+.seif-weight-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px;
+    border-radius: 11px;
+    background: #191b25;
+    color: #cbd5e1;
+    font-size: 11px;
+}
+.seif-workout-history {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.seif-history-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 13px;
+    border-radius: 12px;
+    background: #11131b;
+    color: #cbd5e1;
+    font-size: 11px;
+}
+.seif-pro-motivation {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-top: 22px;
+    padding: 18px;
+    border-radius: 18px;
+    background:
+        rgba(219,39,119,.08);
+}
+.seif-pro-motivation > div {
+    font-size: 28px;
+}
+.seif-pro-motivation p {
+    margin: 0;
+    color: #fbcfe8;
+    font-size: 12px;
+    line-height: 1.7;
+}
+.seif-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0,0,0,.78);
+}
+.seif-modal.show {
+    display: flex;
+}
+.seif-modal-content {
+    position: relative;
+    width: min(430px,100%);
+    padding: 30px 22px;
+    text-align: center;
+    border-radius: 25px;
+    background: #11131b;
+    border: 1px solid
+        rgba(167,139,250,.25);
+}
+.seif-close-modal {
+    position: absolute;
+    top: 12px;
+    right: 15px;
+    border: none;
+    cursor: pointer;
+    color: #9ca3af;
+    background: none;
+    font-size: 28px;
+}
+.seif-modal-icon {
+    font-size: 45px;
+}
+.seif-modal-content h2 {
+    margin: 10px 0;
+    color: #c4b5fd;
+}
+.seif-modal-exercise {
+    margin: 15px 0;
+    color: #f5f3ff;
+    font-size: 19px;
+    font-weight: 900;
+}
+.seif-modal-info {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+}
+.seif-modal-info strong {
+    display: block;
+    color: #c4b5fd;
+    font-size: 22px;
+}
+.seif-modal-info span {
+    color: #9ca3af;
+    font-size: 10px;
+}
+.seif-workout-timer {
+    margin: 20px 0 8px;
+    color: #ddd6fe;
+    font-size: 65px;
+    font-weight: 900;
+}
+.seif-modal-status {
+    margin-bottom: 18px;
+    color: #9ca3af;
+    font-size: 12px;
+}
+.seif-modal-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+.seif-modal-buttons button {
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    color: white;
+    background: #7c3aed;
+    font-weight: bold;
+}
+@media(max-width:700px) {
+    .seif-pro-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .seif-achievements {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+    .seif-weight-input-row {
+        flex-direction: column;
+    }
+}
+</style>
+<script>
+/* ==========================================
+   XP SYSTEM
+========================================== */
+let seifXP = Number(
+    localStorage.getItem(
+        "seifXP"
+    )
+) || 0;
+let seifStreak = Number(
+    localStorage.getItem(
+        "seifStreak"
+    )
+) || 0;
+let seifCompletedWorkouts = Number(
+    localStorage.getItem(
+        "seifCompletedWorkouts"
+    )
+) || 0;
+function getSeifLevel() {
+    if (
+        seifXP >= 10000
+    ) {
+        return {
+            name: "Legend",
+            icon: "👑",
+            next: 15000
+        };
+    }
+    if (
+        seifXP >= 5000
+    ) {
+        return {
+            name: "Pro Athlete",
+            icon: "🏆",
+            next: 10000
+        };
+    }
+    if (
+        seifXP >= 2500
+    ) {
+        return {
+            name: "Athlete",
+            icon: "🥇",
+            next: 5000
+        };
+    }
+    if (
+        seifXP >= 1000
+    ) {
+        return {
+            name: "Intermediate",
+            icon: "🥈",
+            next: 2500
+        };
+    }
+    return {
+        name: "Beginner",
+        icon: "🥉",
+        next: 1000
+    };
+}
+function renderSeifXP() {
+    const level =
+        getSeifLevel();
+    const previousLevelXP =
+        level.name === "Beginner"
+            ? 0
+            : level.name === "Intermediate"
+            ? 1000
+            : level.name === "Athlete"
+            ? 2500
+            : level.name === "Pro Athlete"
+            ? 5000
+            : 10000;
+    const currentProgress =
+        seifXP -
+        previousLevelXP;
+    const needed =
+        level.next -
+        previousLevelXP;
+    const percentage =
+        Math.min(
+            100,
+            Math.max(
+                0,
+                currentProgress /
+                needed *
+                100
+            )
+        );
+    document.getElementById(
+        "seifXPCurrent"
+    ).textContent =
+        seifXP;
+    document.getElementById(
+        "seifXPNext"
+    ).textContent =
+        level.next;
+    document.getElementById(
+        "seifXPFill"
+    ).style.width =
+        percentage + "%";
+    document.getElementById(
+        "seifLevelName"
+    ).textContent =
+        level.name;
+    document.getElementById(
+        "seifLevelIcon"
+    ).textContent =
+        level.icon;
+}
+function addSeifXP(
+    amount
+) {
+    seifXP += amount;
+    localStorage.setItem(
+        "seifXP",
+        seifXP
+    );
+    renderSeifXP();
+}
+/* ==========================================
+   ACHIEVEMENTS
+========================================== */
+const seifAchievements = [
+    {
+        icon: "🚀",
+        name: "أول تمرينة",
+        condition: () =>
+            seifCompletedWorkouts >= 1
+    },
+    {
+        icon: "🔥",
+        name: "5 تمرينات",
+        condition: () =>
+            seifCompletedWorkouts >= 5
+    },
+    {
+        icon: "💪",
+        name: "10 تمرينات",
+        condition: () =>
+            seifCompletedWorkouts >= 10
+    },
+    {
+        icon: "🏆",
+        name: "25 تمرينة",
+        condition: () =>
+            seifCompletedWorkouts >= 25
+    },
+    {
+        icon: "⚡",
+        name: "500 XP",
+        condition: () =>
+            seifXP >= 500
+    },
+    {
+        icon: "👑",
+        name: "10000 XP",
+        condition: () =>
+            seifXP >= 10000
+    }
+];
+function renderSeifAchievements() {
+    const container =
+        document.getElementById(
+            "seifAchievements"
+        );
+    container.innerHTML =
+        seifAchievements
+        .map(
+            achievement => `
+                <div class="seif-achievement
+                    ${
+                        achievement.condition()
+                            ? "unlocked"
+                            : ""
+                    }
+                ">
+                    <div
+                        class="seif-achievement-icon"
+                    >
+                        ${
+                            achievement.icon
+                        }
+                    </div>
+                    <div
+                        class="seif-achievement-name"
+                    >
+                        ${
+                            achievement.name
+                        }
+                    </div>
+                </div>
+            `
+        )
+        .join("");
+}
+/* ==========================================
+   WEIGHT TRACKER
+========================================== */
+function addSeifWeight() {
+    const input =
+        document.getElementById(
+            "seifNewWeight"
+        );
+    const weight =
+        Number(
+            input.value
+        );
+    if (
+        !weight ||
+        weight <= 0
+    ) {
+        alert(
+            "اكتب وزن صحيح يا بطل 💪"
+        );
+        return;
+    }
+    const history =
+        JSON.parse(
+            localStorage.getItem(
+                "seifWeightHistory"
+            )
+        ) || [];
+    history.push({
+        weight,
+        date:
+            new Date()
+            .toLocaleDateString(
+                "ar-EG"
+            )
+    });
+    localStorage.setItem(
+        "seifWeightHistory",
+        JSON.stringify(
+            history
+        )
+    );
+    input.value = "";
+    renderSeifWeightHistory();
+}
+function renderSeifWeightHistory() {
+    const history =
+        JSON.parse(
+            localStorage.getItem(
+                "seifWeightHistory"
+            )
+        ) || [];
+    const container =
+        document.getElementById(
+            "seifWeightHistory"
+        );
+    if (
+        history.length === 0
+    ) {
+        container.innerHTML = `
+            <div class="seif-history-row">
+                لم تسجل أي وزن حتى الآن
+            </div>
+        `;
+        return;
+    }
+    container.innerHTML =
+        history
+        .slice()
+        .reverse()
+        .map(
+            item => `
+                <div class="seif-weight-row">
+                    <span>
+                        📅 ${
+                            item.date
+                        }
+                    </span>
+                    <strong>
+                        ${
+                            item.weight
+                        }
+                        kg
+                    </strong>
+                </div>
+            `
+        )
+        .join("");
+}
+/* ==========================================
+   WORKOUT HISTORY
+========================================== */
+function saveSeifWorkoutHistory() {
+    const history =
+        JSON.parse(
+            localStorage.getItem(
+                "seifWorkoutHistory"
+            )
+        ) || [];
+    history.push({
+        date:
+            new Date()
+            .toLocaleDateString(
+                "ar-EG"
+            ),
+        xp: 100
+    });
+    localStorage.setItem(
+        "seifWorkoutHistory",
+        JSON.stringify(
+            history
+        )
+    );
+    renderSeifWorkoutHistory();
+}
+function renderSeifWorkoutHistory() {
+    const history =
+        JSON.parse(
+            localStorage.getItem(
+                "seifWorkoutHistory"
+            )
+        ) || [];
+    const container =
+        document.getElementById(
+            "seifWorkoutHistory"
+        );
+    if (
+        history.length === 0
+    ) {
+        container.innerHTML = `
+            <div class="seif-history-row">
+                لسه مفيش تمرينات مكتملة 💪
+            </div>
+        `;
+        return;
+    }
+    container.innerHTML =
+        history
+        .slice()
+        .reverse()
+        .slice(
+            0,
+            10
+        )
+        .map(
+            item => `
+                <div class="seif-history-row">
+                    <span>
+                        ✅ تمرينة مكتملة
+                    </span>
+                    <strong>
+                        +${
+                            item.xp
+                        }
+                        XP
+                    </strong>
+                    <small>
+                        ${
+                            item.date
+                        }
+                    </small>
+                </div>
+            `
+        )
+        .join("");
+}
+/* ==========================================
+   WORKOUT MODE
+========================================== */
+let seifWorkoutTimer = 60;
+let seifWorkoutInterval = null;
+function startSeifWorkoutMode() {
+    document.getElementById(
+        "seifWorkoutModal"
+    ).classList.add(
+        "show"
+    );
+    document.getElementById(
+        "seifModalExerciseName"
+    ).textContent =
+        "ابدأ تمرينك الآن 🔥";
+    document.getElementById(
+        "seifModalStatus"
+    ).textContent =
+        "جاهز؟ اضغط ابدأ";
+}
+function startSeifWorkoutTimer() {
+    if (
+        seifWorkoutInterval
+    ) {
+        return;
+    }
+    document.getElementById(
+        "seifModalStatus"
+    ).textContent =
+        "التمرين شغال 💪";
+    seifWorkoutInterval =
+        setInterval(
+            () => {
+                if (
+                    seifWorkoutTimer <= 0
+                ) {
+                    clearInterval(
+                        seifWorkoutInterval
+                    );
+                    seifWorkoutInterval =
+                        null;
+                    document.getElementById(
+                        "seifModalStatus"
+                    ).textContent =
+                        "خلصت الجولة 🔥";
+                    return;
+                }
+                seifWorkoutTimer--;
+                document.getElementById(
+                    "seifWorkoutTimer"
+                ).textContent =
+                    seifWorkoutTimer;
+            },
+            1000
+        );
+}
+function completeSeifWorkout() {
+    clearInterval(
+        seifWorkoutInterval
+    );
+    seifWorkoutInterval =
+        null;
+    seifCompletedWorkouts++;
+    seifStreak++;
+    addSeifXP(
+        100
+    );
+    localStorage.setItem(
+        "seifCompletedWorkouts",
+        seifCompletedWorkouts
+    );
+    localStorage.setItem(
+        "seifStreak",
+        seifStreak
+    );
+    saveSeifWorkoutHistory();
+    renderSeifAchievements();
+    document.getElementById(
+        "seifStreak"
+    ).textContent =
+        seifStreak;
+    document.getElementById(
+        "seifModalStatus"
+    ).textContent =
+        "ممتاز! خلصت التمرينة 🔥";
+}
+function closeSeifWorkoutMode() {
+    clearInterval(
+        seifWorkoutInterval
+    );
+    seifWorkoutInterval =
+        null;
+    document.getElementById(
+        "seifWorkoutModal"
+    ).classList.remove(
+        "show"
+    );
+}
+/* ==========================================
+   INIT
+========================================== */
+function initSeifProSystem() {
+    renderSeifXP();
+    renderSeifAchievements();
+    renderSeifWeightHistory();
+    renderSeifWorkoutHistory();
+    document.getElementById(
+        "seifStreak"
+    ).textContent =
+        seifStreak;
+}
+document.addEventListener(
+    "DOMContentLoaded",
+    initSeifProSystem
+);
+</script><!-- ==========================================
+     SEIF FIT
+     CODE 7 — SMART PERSONAL NUTRITION
+========================================== -->
+<section class="card" id="seifSmartNutrition">
+<div class="smart-nutrition-header">
+    <div>
+        <div class="smart-nutrition-title">
+            🍽️ 𝑺𝑬𝑰𝑭 𝑵𝑼𝑻𝑹𝑰𝑻𝑰𝑶𝑵
+        </div>
+        <div class="smart-nutrition-subtitle">
+            نظام غذائي مخصص لك
+        </div>
+    </div>
+    <div class="nutrition-badge">
+        🧠 SMART
+    </div>
+</div>
+<div
+    id="seifNutritionProfile"
+    class="nutrition-profile"
+>
+    جاري تحليل بياناتك...
+</div>
+<div
+    id="seifNutritionStats"
+    class="smart-nutrition-stats"
+></div>
+<div
+    id="seifNutritionMeals"
+    class="smart-meals-grid"
+></div>
+<div class="nutrition-alternatives">
+    <div class="smart-section-title">
+        🔄 بدائل عشان النظام مايبقاش ممل
+    </div>
+    <div
+        id="seifFoodAlternatives"
+        class="alternatives-grid"
+    ></div>
+</div>
+<div class="nutrition-tips">
+    <div class="smart-section-title">
+        💡 نصائحك الشخصية
+    </div>
+    <ul
+        id="seifNutritionTips"
+    ></ul>
+</div>
+<div class="nutrition-disclaimer">
+    ⚠️ الأرقام تقديرية وليست تشخيصًا طبيًا. لو كنت مراهقًا، لا تعمل حرمانًا شديدًا أو تنشيفًا قاسيًا؛ جسمك يحتاج تغذية كافية للنمو والتمرين.
+</div>
+</section>
+<style>
+.smart-nutrition-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 24px;
+    border-radius: 23px;
+    background:
+        linear-gradient(
+            135deg,
+            rgba(124,58,237,.25),
+            rgba(219,39,119,.14)
+        );
+}
+.smart-nutrition-title {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+.smart-nutrition-subtitle {
+    margin-top: 7px;
+    color: #a1a1aa;
+    font-size: 12px;
+}
+.nutrition-badge {
+    padding: 10px 12px;
+    border-radius: 12px;
+    color: #ddd6fe;
+    background: rgba(255,255,255,.07);
+    font-size: 10px;
+    font-weight: bold;
+}
+.nutrition-profile {
+    margin-top: 18px;
+    padding: 18px;
+    text-align: center;
+    border-radius: 18px;
+    color: #e9d5ff;
+    background: rgba(124,58,237,.10);
+    line-height: 1.8;
+    font-size: 13px;
+}
+.smart-nutrition-stats {
+    display: grid;
+    grid-template-columns:
+        repeat(4, 1fr);
+    gap: 12px;
+    margin-top: 15px;
+}
+.smart-stat {
+    padding: 16px 8px;
+    text-align: center;
+    border-radius: 16px;
+    background: #11131b;
+    border: 1px solid rgba(255,255,255,.07);
+}
+.smart-stat strong {
+    display: block;
+    color: #c4b5fd;
+    font-size: 18px;
+}
+.smart-stat span {
+    display: block;
+    margin-top: 6px;
+    color: #9ca3af;
+    font-size: 10px;
+}
+.smart-section-title {
+    margin-top: 24px;
+    margin-bottom: 13px;
+    font-size: 19px;
+    font-weight: 900;
+}
+.smart-meals-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, 1fr);
+    gap: 14px;
+}
+.smart-meal {
+    padding: 18px;
+    border-radius: 18px;
+    background: #11131b;
+    border: 1px solid rgba(255,255,255,.07);
+}
+.smart-meal-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.smart-meal-name {
+    color: #f5f3ff;
+    font-size: 16px;
+    font-weight: 900;
+}
+.smart-meal-time {
+    color: #c4b5fd;
+    font-size: 10px;
+}
+.smart-meal ul {
+    padding-right: 18px;
+    color: #d1d5db;
+    line-height: 2;
+    font-size: 12px;
+}
+.smart-meal-note {
+    margin-top: 12px;
+    padding: 8px;
+    border-radius: 9px;
+    color: #c4b5fd;
+    background: rgba(124,58,237,.10);
+    font-size: 10px;
+}
+.alternatives-grid {
+    display: grid;
+    grid-template-columns:
+        repeat(2, 1fr);
+    gap: 10px;
+}
+.alternative-item {
+    padding: 13px;
+    border-radius: 13px;
+    color: #d1d5db;
+    background: #11131b;
+    font-size: 11px;
+}
+.nutrition-tips {
+    margin-top: 20px;
+    padding: 18px;
+    border-radius: 18px;
+    background: rgba(16,185,129,.07);
+    border: 1px solid rgba(16,185,129,.12);
+}
+.nutrition-tips ul {
+    padding-right: 20px;
+    color: #cbd5e1;
+    line-height: 2;
+    font-size: 12px;
+}
+.nutrition-disclaimer {
+    margin-top: 18px;
+    padding: 15px;
+    border-radius: 14px;
+    color: #cbd5e1;
+    background: rgba(255,255,255,.04);
+    line-height: 1.8;
+    font-size: 10px;
+}
+@media(max-width:700px) {
+    .smart-nutrition-stats {
+        grid-template-columns:
+            repeat(2, 1fr);
+    }
+    .smart-meals-grid {
+        grid-template-columns: 1fr;
+    }
+    .smart-nutrition-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+</style>
+
+<script>
+    // هنا كود JavaScript الخاص بالنظام الغذائي
+</script>
+
+</body>
+</html>
